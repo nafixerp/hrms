@@ -17,6 +17,26 @@ A comprehensive Human Resource Management System with advanced payroll processin
 - **Sales Tracking**: Sales transaction recording for incentive calculations
 - **Social Media Management**: Track social media posts and engagement for marketing
 - **Reporting & Analytics**: Dashboard statistics and management monitoring
+- **Biometric Authentication**: Multi-modal biometric authentication for secure access and automated attendance
+
+### Biometric Authentication
+
+The system includes comprehensive biometric authentication support:
+
+- **Multi-Modal Support**: Fingerprint, Face Recognition, Iris Scan, Palm Vein
+- **Secure Login**: Biometric-based authentication with configurable match thresholds
+- **Automated Attendance**: Biometric-verified check-in/check-out
+- **Access Control**: Role-based permissions with time and location restrictions
+- **Device Management**: Support for multiple biometric devices across branches
+- **Audit Trail**: Complete logging of all biometric authentication attempts
+- **Security Features**:
+  - AES-256 encrypted template storage
+  - Liveness detection support
+  - Anti-spoofing measures
+  - Automatic lockout after failed attempts
+  - Configurable security settings
+
+For detailed setup instructions, see [BIOMETRIC_SETUP_GUIDE.md](BIOMETRIC_SETUP_GUIDE.md)
 
 ### Incentive Schemes (Based on Your Requirements)
 
@@ -106,6 +126,10 @@ The system implements the following incentive schemes as per your handwritten no
    DB_PASSWORD=your_password
    DB_NAME=hrms_db
    JWT_SECRET=your_jwt_secret_key
+
+   # Biometric Authentication (optional)
+   BIOMETRIC_ENCRYPTION_KEY=generate-a-secure-32-byte-key
+   BIOMETRIC_MIN_MATCH_SCORE=85
    ```
 
 4. **Create database and run schema**
@@ -113,8 +137,11 @@ The system implements the following incentive schemes as per your handwritten no
    # Create database
    mysql -u root -p -e "CREATE DATABASE hrms_db;"
 
-   # Import schema
+   # Import main schema
    mysql -u root -p hrms_db < database/schema.sql
+
+   # Import biometric authentication schema (optional but recommended)
+   mysql -u root -p hrms_db < database/biometric_migration.sql
    ```
 
 5. **Start the server**

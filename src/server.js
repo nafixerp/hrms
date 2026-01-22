@@ -24,6 +24,7 @@ const incentiveRoutes = require('./routes/incentiveRoutes');
 const salesRoutes = require('./routes/salesRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const socialMediaRoutes = require('./routes/socialMediaRoutes');
+const biometricRoutes = require('./routes/biometricRoutes');
 
 const app = express();
 
@@ -81,6 +82,7 @@ app.use('/api/incentives', incentiveRoutes);
 app.use('/api/sales', salesRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/social-media', socialMediaRoutes);
+app.use('/api/biometric', biometricRoutes);
 
 // 404 handler
 app.use((req, res) => {
